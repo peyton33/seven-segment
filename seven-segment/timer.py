@@ -1,5 +1,5 @@
 #Timer mode
-#Names: Peyton Anderson, Niko Diaz, Emmalin Sisa-At
+#Names: Peyton Anderson
 
 from threading import Timer, Thread
 import time
