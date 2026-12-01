@@ -19,7 +19,7 @@ def main():
     clock = None
     channels_set = False
     clock_pattern = compile(r"([12]?)(\d):([0-5])(\d)")
-
+    timer_pattern = compile(r"(\d?\d):([0-5][0-9])$") """Sets to mm:ss format, and the mins can be 1 or 2 digits"""
     try:
         parser = ArgumentParser(description='Seven-Segment Clock Display')
         parser.add_argument('mode',
@@ -74,12 +74,31 @@ def main():
                 sleep(1.0)
 
         elif args.mode == 'stopwatch':
-            # ADD YOUR CODE HERE (then remove 'pass')
-            pass
+            print("Running 'stopwatch' mode.")
+            #Store in clock so ctrl c stops it
+            clock = Stopwatch()
+            clock.start()
+            #Remain in stopwatch mode until user presses ctrl c
+            while True:
+                sleep(1.0)
 
         elif args.mode == 'timer':
-            # ADD YOUR CODE HERE (then remove 'pass')
-            pass
+            if args.timerstart is None:
+                print("Error: timer needs a start time.")
+            else:
+                m = timer_pattern.match(args.timerstart)
+                if m is None:
+                    print(f"Error: invalid timer format '{args.timerstart}'. The format must be mm:ss")
+                else:
+                    #Convert the mm:ss format to total seconds for countdown
+                    seconds = int(m.group(1)) * 60 + int(m.group(2))
+                    print(f"Timer is set to {args.timerstart}")
+                    print("Running 'timer' mode.")
+                    clock = Countdown(seconds)
+                    clock.start()
+                    #Remain in timer mode until the user presses ctrl c
+                    while True:
+                        sleep(1.0)
 
         else:   # args.mode == 'freeform'
 
