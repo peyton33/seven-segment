@@ -19,7 +19,7 @@ def main():
     clock = None
     channels_set = False
     clock_pattern = compile(r"([12]?)(\d):([0-5])(\d)")
-    timer_pattern = compile(r"(\d?\d):([0-5][0-9])$") """Sets to mm:ss format, and the mins can be 1 or 2 digits"""
+    timer_pattern = compile(r"(\d?\d):([0-5][0-9])$") #Sets to mm:ss format, and the mins can be 1 or 2 digits
     try:
         parser = ArgumentParser(description='Seven-Segment Clock Display')
         parser.add_argument('mode',
