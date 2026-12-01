@@ -11,6 +11,8 @@ from argparse import ArgumentParser
 
 from .display import *
 from .clock import Clock
+from .timer import Countdown
+from .stopwatch import Stopwatch
 
 
 def main():
